@@ -1,23 +1,23 @@
-# Dispute Resolution & Operations Analysis Dashboard
+# Credit Card Fraud & Dispute Resolution Analytics
 
 ## 📌 Project Overview
-This project bridges data extraction and business intelligence to audit credit card dispute records. By writing targeted SQL queries, operational metrics were extracted and funneled into Power BI to create an interactive tracking dashboard.
+This project provides an end-to-end data analytics solution for banking operations, specifically handling credit card disputes. By querying a data layer (`staging_credit_card_disputes`), a specialized view named `v_fraud_dispute_analytics` was created using custom conditional logic to classify dispute resolution times based on geographical and fraud risk factors. This structural view was then utilized to power an interactive operations dashboard.
 
-## 🛠️ Tech Stack & Skills Demonstrated
-* **Data Extraction & View Creation:** SQL (PostgreSQL/SQL Server)
-* **Data Visualization:** Power BI Desktop
-* **Domain:** Banking Operations & Fraud Analytics
-
----
-
-## 📊 Key Insights From The Dashboard
-* **Total Financial Impact:** Tracked a total dispute volume of **17.76M** in dispute amounts.
-* **Fraud Severity:** Monitored the baseline **Fraud Severity Rate**, which stands at **0.78%**.
-* **Resolution Efficiency:** The data highlights that **248.05K cases** are successfully resolved within just **2 days**.
-* **Team Workload:** The **General Support** team handles the majority of the operational workload, taking on **61.53%** of all disputes.
+## 🛠️ Tech Stack & Database Architecture
+* **Database Language:** SQL (PostgreSQL / SQL Server)
+* **Business Intelligence Tool:** Power BI Desktop
+* **Data Transformation Concept:** View Creation, Conditional Logic (`CASE` statement), Data Type Management (`numeric`, `character varying`).
 
 ---
 
-## 📁 Repository Structure
-* `disputes zonal.sql`: Standalone production SQL script used for creating views and data extraction.
-* `disputes_virtuals.pbix`: Interactive Power BI dashboard file.
+## 💻 Data Transformation & SQL Logic
+The core business logic of this project relies on classifying case resolution deadlines. A custom `CASE WHEN` statement tracks the severity and complexity of each case file:
+
+```sql
+-- Logic implemented to define case resolution deadlines
+CASE 
+    WHEN is_fraud = 1 AND state IN ('CA', 'NY') THEN 14
+    WHEN is_fraud = 1 THEN 7
+    ELSE 2
+END AS resolution_time_days
+FROM staging_credit_card_disputes;
